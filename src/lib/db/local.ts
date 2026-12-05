@@ -60,11 +60,16 @@ function migrate(store: StoreData): StoreData {
   const brownies = store.products.find((product) => product.slug === "brownies");
   if (brownies && !brownies.image.startsWith("/photos/")) brownies.image = BROWNIE_PHOTO;
 
-  if (store.settings.phone === "+220 000 0000") {
-    const fresh = buildInitialStore("").settings;
-    store.settings.phone = fresh.phone;
-    store.settings.whatsapp = fresh.whatsapp;
-    store.settings.mobileMoneyNumber = fresh.mobileMoneyNumber;
+  const shopNumber = buildInitialStore("").settings.phone;
+  const previousNumbers = new Set(["2200000000", "2202892378", "2892378", "0000000"]);
+  const digits = (value: string) => value.replace(/\D/g, "");
+  if (previousNumbers.has(digits(store.settings.phone))) {
+    store.settings.phone = shopNumber;
+    store.settings.whatsapp = shopNumber;
+    store.settings.mobileMoneyNumber = shopNumber;
+  }
+  for (const user of store.users) {
+    if (user.role === "admin" && previousNumbers.has(digits(user.phone))) user.phone = shopNumber;
   }
   if (
     store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.") ||

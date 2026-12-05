@@ -116,14 +116,6 @@ const products: SeedProduct[] = [
     image: kitchen("puff-puff-and-corn.jpg"),
   },
   {
-    slug: "dates",
-    name: "Dates",
-    description: "A small plate of dates, wrapped and ready to share.",
-    price: 50,
-    category: "pastries",
-    image: kitchen("dates.jpg"),
-  },
-  {
     slug: "brownies",
     name: "Brownies",
     description: "A chocolate brownie tray from our kitchen. Priced for a box of four.",
@@ -147,7 +139,6 @@ const kitchenSlugs = new Set([
   "pastry-box",
   "snack-box",
   "puff-puff-and-corn",
-  "dates",
   "brownies",
 ]);
 
@@ -170,6 +161,7 @@ export const retiredSlugs = new Set([
   "ice-cream",
   "milkshakes",
   "cake-pops",
+  "dates",
 ]);
 
 const sampleReviewTexts = new Set([

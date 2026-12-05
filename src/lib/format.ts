@@ -1,3 +1,5 @@
+import { CATEGORIES } from "@/lib/types";
+
 export function formatGmd(amount: number) {
   return `D${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(Math.round(amount))}`;
 }
@@ -16,10 +18,7 @@ export function discountPercent(price: number, compareAt?: number | null) {
 }
 
 export function categoryLabel(id: string) {
-  if (id === "cakes") return "Cakes";
-  if (id === "cupcakes") return "Cupcakes";
-  if (id === "cookies") return "Cookies";
-  return "Other Treats";
+  return CATEGORIES.find((category) => category.id === id)?.label ?? "Other Treats";
 }
 
 export function statusLabel(

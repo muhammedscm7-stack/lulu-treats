@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: "LULU TREATS",
     description: "A little sweetness goes a long way. Freshly made treats from Serrekunda.",
     images: [
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=80",
+      "/photos/cinnamon-rolls.jpg",
     ],
   },
 };

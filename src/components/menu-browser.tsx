@@ -49,7 +49,7 @@ export function MenuBrowser({
     <div>
       <div className="flex flex-col gap-4 rounded-[1.7rem] bg-foam p-4 shadow-card ring-1 ring-chocolate/10 sm:p-5">
         <label className="relative block">
-          <span className="sr-only">Search desserts</span>
+          <span className="sr-only">Search the menu</span>
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-cocoa/50" />
           <input
             value={query}

@@ -5,7 +5,7 @@ import path from "path";
 import bcrypt from "bcryptjs";
 import { initialAdminPassword } from "@/lib/dev-credentials";
 import { ShopError } from "@/lib/errors";
-import { buildInitialStore } from "@/lib/seed";
+import { BROWNIE_PHOTO, buildInitialStore, missingKitchenProducts } from "@/lib/seed";
 import type {
   ContactMessage,
   Coupon,
@@ -51,6 +51,22 @@ function migrate(store: StoreData): StoreData {
   store.settings.mobileMoneyNumber ??= store.settings.whatsapp ?? "";
   store.settings.announcement ??= "";
   store.settings.ownerPasswordIsDefault ??= false;
+
+  const additions = missingKitchenProducts(new Set(store.products.map((product) => product.slug)), new Date().toISOString());
+  if (additions.length > 0) store.products = [...additions, ...store.products];
+
+  const brownies = store.products.find((product) => product.slug === "brownies");
+  if (brownies && !brownies.image.startsWith("/photos/")) brownies.image = BROWNIE_PHOTO;
+
+  if (store.settings.phone === "+220 000 0000") {
+    const fresh = buildInitialStore("").settings;
+    store.settings.phone = fresh.phone;
+    store.settings.whatsapp = fresh.whatsapp;
+    store.settings.mobileMoneyNumber = fresh.mobileMoneyNumber;
+  }
+  if (store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.")) {
+    store.settings.about = buildInitialStore("").settings.about;
+  }
   return store;
 }
 
@@ -62,7 +78,11 @@ async function writeUnlocked(store: StoreData) {
 async function readUnlocked(): Promise<StoreData> {
   try {
     const raw = await fs.readFile(dataFile, "utf8");
-    return migrate(JSON.parse(raw) as StoreData);
+    const parsed = JSON.parse(raw) as StoreData;
+    const before = JSON.stringify(parsed);
+    const store = migrate(parsed);
+    if (JSON.stringify(store) !== before) await writeUnlocked(store);
+    return store;
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
     if (code !== "ENOENT") throw error;

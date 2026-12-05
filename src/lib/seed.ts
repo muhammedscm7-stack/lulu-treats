@@ -1,8 +1,12 @@
 import { DEV_ADMIN_EMAIL } from "@/lib/dev-credentials";
-import type { CategoryId, StoreData } from "@/lib/types";
+import type { CategoryId, Product, StoreData } from "@/lib/types";
 
 function photo(id: string) {
   return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
+}
+
+function kitchen(file: string) {
+  return `/photos/${file}`;
 }
 
 type SeedProduct = {
@@ -18,6 +22,71 @@ type SeedProduct = {
 };
 
 const products: SeedProduct[] = [
+  {
+    slug: "cinnamon-rolls",
+    name: "Cinnamon Rolls",
+    description: "Soft rolls with a cinnamon swirl and a ribbon of icing, baked in our tray. Priced each.",
+    price: 80,
+    category: "pastries",
+    image: kitchen("cinnamon-rolls.jpg"),
+    featured: true,
+    bestSeller: true,
+  },
+  {
+    slug: "cheese-pastries",
+    name: "Cheese Pastries",
+    description: "Golden pastries with a cheese filling and a scatter of herbs. Priced each.",
+    price: 75,
+    category: "pastries",
+    image: kitchen("cheese-pastries.jpg"),
+    featured: true,
+  },
+  {
+    slug: "lulu-pies",
+    name: "Lulu Pies",
+    description: "A sealed tray of four pies, packed with the Lulu sticker and ready to take home.",
+    price: 200,
+    category: "pastries",
+    image: kitchen("lulu-pies.jpg"),
+    featured: true,
+    bestSeller: true,
+  },
+  {
+    slug: "wings-meal",
+    name: "Wings Meal",
+    description: "Crispy glazed wings with chips, fresh salad and a pot of sauce.",
+    price: 450,
+    category: "plates",
+    image: kitchen("wings-meal.jpg"),
+    featured: true,
+    bestSeller: true,
+  },
+  {
+    slug: "shrimp-box",
+    name: "Shrimp Box",
+    description: "Glazed shrimp with a grilled fillet, salad and sauce, packed in a box.",
+    price: 550,
+    category: "plates",
+    image: kitchen("shrimp-box.jpg"),
+    bestSeller: true,
+  },
+  {
+    slug: "puff-puff",
+    name: "Puff Puff",
+    description: "A box of warm, golden puff puff.",
+    price: 150,
+    category: "pastries",
+    image: kitchen("puff-puff.jpg"),
+    bestSeller: true,
+  },
+  {
+    slug: "spring-rolls",
+    name: "Spring Rolls",
+    description: "A sealed tray of spring rolls, packed to go.",
+    price: 180,
+    category: "pastries",
+    image: kitchen("spring-rolls.jpg"),
+  },
   {
     slug: "chocolate-cake",
     name: "Chocolate Cake",
@@ -135,7 +204,7 @@ const products: SeedProduct[] = [
     price: 280,
     compareAtPrice: 320,
     category: "other",
-    image: photo("photo-1607920591413-4ec007e70023"),
+    image: kitchen("brownie-tray.jpg"),
     featured: true,
     bestSeller: true,
   },
@@ -190,6 +259,37 @@ const products: SeedProduct[] = [
     image: photo("photo-1612203985729-70726954388c"),
   },
 ];
+
+const kitchenSlugs = new Set([
+  "cinnamon-rolls",
+  "cheese-pastries",
+  "lulu-pies",
+  "wings-meal",
+  "shrimp-box",
+  "puff-puff",
+  "spring-rolls",
+]);
+
+export const BROWNIE_PHOTO = "/photos/brownie-tray.jpg";
+
+export function missingKitchenProducts(existingSlugs: ReadonlySet<string>, createdAt: string): Product[] {
+  return products
+    .filter((product) => kitchenSlugs.has(product.slug) && !existingSlugs.has(product.slug))
+    .map((product) => ({
+      id: crypto.randomUUID(),
+      slug: product.slug,
+      name: product.name,
+      description: product.description,
+      price: product.price,
+      compareAtPrice: product.compareAtPrice ?? null,
+      category: product.category,
+      image: product.image,
+      available: true,
+      featured: Boolean(product.featured),
+      bestSeller: Boolean(product.bestSeller),
+      createdAt,
+    }));
+}
 
 export function buildInitialStore(passwordHash: string): StoreData {
   const createdAt = new Date().toISOString();
@@ -274,20 +374,20 @@ export function buildInitialStore(passwordHash: string): StoreData {
       },
     ],
     settings: {
-      phone: "+220 000 0000",
-      whatsapp: "+220 000 0000",
+      phone: "+220 289 2378",
+      whatsapp: "+220 289 2378",
       email: "hello@lulutreats.gm",
       instagram: "https://instagram.com/lulutreats",
       facebook: "https://facebook.com/lulutreats",
       address: "Kairaba Avenue, Serrekunda, The Gambia",
       hours: "Monday – Saturday, 9:00 – 20:00\nSunday, 11:00 – 18:00",
       about:
-        "LULU TREATS is a small patisserie in Serrekunda. We bake in short batches each morning — butter cakes, cupcakes, cookies and a few extra treats — then deliver them across Greater Banjul while they are still at their best.\n\nNothing sits in a display case all day. If you can taste the chocolate, it was melted today. If you ordered a cake, it was frosted for you.\n\nA little sweetness, made properly.",
+        "LULU TREATS is a small kitchen in Serrekunda. We pack pies, pastries, puff puff, cinnamon rolls and full plates, then deliver them across Greater Banjul while they are still at their best.\n\nThe photos on this menu are from our own kitchen. Cakes and smaller sweets are baked to order as well.\n\nA little sweetness, made properly.",
       deliveryFee: 75,
       freeDeliveryThreshold: 2000,
       mobileMoneyEnabled: false,
       mobileMoneyProvider: "Wave / Afrimoney",
-      mobileMoneyNumber: "+220 000 0000",
+      mobileMoneyNumber: "+220 289 2378",
       announcement: "Baked fresh every morning · Delivery across Greater Banjul",
       ownerPasswordIsDefault: true,
     },
@@ -296,7 +396,7 @@ export function buildInitialStore(passwordHash: string): StoreData {
         id: crypto.randomUUID(),
         email: DEV_ADMIN_EMAIL,
         name: "Lulu Treats",
-        phone: "+220 000 0000",
+        phone: "+220 289 2378",
         passwordHash,
         role: "admin",
         createdAt,

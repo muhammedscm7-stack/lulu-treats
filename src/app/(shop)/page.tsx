@@ -55,8 +55,8 @@ export default async function HomePage() {
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-blush shadow-card">
             <Image
-              src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&q=80"
-              alt="A chocolate cake with glossy ganache"
+              src="/photos/cinnamon-rolls.jpg"
+              alt="Iced cinnamon rolls baked by Lulu Treats"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -65,7 +65,7 @@ export default async function HomePage() {
           </div>
           <div className="absolute -bottom-5 left-4 max-w-xs rounded-3xl bg-foam p-4 shadow-card ring-1 ring-chocolate/10 sm:left-[-1.5rem]">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-petal">Baked this morning</p>
-            <p className="mt-1 font-display text-2xl">Chocolate, still warm in the crumb.</p>
+            <p className="mt-1 font-display text-2xl">Iced while the rolls are still warm.</p>
           </div>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default async function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-petal">The counter</p>
-            <h2 className="mt-2 font-display text-4xl">Featured desserts</h2>
+            <h2 className="mt-2 font-display text-4xl">Featured treats</h2>
           </div>
           <Link href="/menu" className="text-sm font-semibold text-petal">See the menu</Link>
         </div>
@@ -132,8 +132,8 @@ export default async function HomePage() {
       <section className="mx-auto mt-20 grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-blush">
           <Image
-            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1400&q=80"
-            alt="Berries and cream on a dessert table"
+            src="/photos/cheese-pastries.jpg"
+            alt="Golden cheese pastries with herbs"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"

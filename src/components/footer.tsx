@@ -29,7 +29,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
         <div className="space-y-3 text-sm">
           <p className="font-semibold uppercase tracking-[0.18em]">The shop</p>
           <div className="flex flex-col gap-2 text-blush">
-            <Link href="/menu" className="hover:text-white">Dessert menu</Link>
+            <Link href="/menu" className="hover:text-white">Menu</Link>
             <Link href="/track" className="hover:text-white">Track an order</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>
             <Link href="/account" className="hover:text-white">Your orders</Link>

@@ -1,5 +1,15 @@
 export const CATEGORIES = [
   {
+    id: "pastries",
+    label: "Pastries",
+    description: "Pies, cinnamon rolls, puff puff and spring rolls from our kitchen.",
+  },
+  {
+    id: "plates",
+    label: "Plates",
+    description: "Wings, shrimp and a full box, ready to eat.",
+  },
+  {
     id: "cakes",
     label: "Cakes",
     description: "Layer cakes finished for birthdays, Sundays and every reason in between.",

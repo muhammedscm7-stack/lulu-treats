@@ -93,7 +93,7 @@ export function ProductManager({ products }: { products: Product[] }) {
             </Field>
           </div>
           <Field label="Category">
-            <select name="category" defaultValue={current?.category ?? "cakes"} className={fieldClass}>
+            <select name="category" defaultValue={current?.category ?? "pastries"} className={fieldClass}>
               {CATEGORIES.map((category) => (
                 <option key={category.id} value={category.id}>{category.label}</option>
               ))}

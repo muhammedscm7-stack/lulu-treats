@@ -18,7 +18,7 @@ export default async function MenuPage({
   return (
     <Container className="py-12">
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-petal">The menu</p>
-      <h1 className="mt-2 max-w-2xl font-display text-5xl leading-tight text-chocolate">Cakes, cupcakes, cookies and a few extra treats.</h1>
+      <h1 className="mt-2 max-w-2xl font-display text-5xl leading-tight text-chocolate">Pies, pastries and plates from our kitchen.</h1>
       <p className="mt-3 max-w-xl text-cocoa">Prices are in Gambian dalasi. Add anything you like — we confirm the order before it leaves the kitchen.</p>
       <div className="mt-8">
         <MenuBrowser

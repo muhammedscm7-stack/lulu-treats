@@ -2,32 +2,12 @@ export const CATEGORIES = [
   {
     id: "pastries",
     label: "Pastries",
-    description: "Pies, cinnamon rolls, puff puff and spring rolls from our kitchen.",
+    description: "Pies, cinnamon rolls, puff puff, spring rolls and brownies from our kitchen.",
   },
   {
     id: "plates",
     label: "Plates",
     description: "Wings, shrimp and a full box, ready to eat.",
-  },
-  {
-    id: "cakes",
-    label: "Cakes",
-    description: "Layer cakes finished for birthdays, Sundays and every reason in between.",
-  },
-  {
-    id: "cupcakes",
-    label: "Cupcakes",
-    description: "Small cakes with tall frosting, boxed and ready to share.",
-  },
-  {
-    id: "cookies",
-    label: "Cookies",
-    description: "Boxes of six, baked until the edges are just crisp.",
-  },
-  {
-    id: "other",
-    label: "Other Treats",
-    description: "Brownies, doughnuts, waffles, shakes and cake pops.",
   },
 ] as const;
 

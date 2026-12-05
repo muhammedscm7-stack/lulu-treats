@@ -32,7 +32,7 @@ export function CartView({ products, settings }: { products: Product[]; settings
     return (
       <div className="rounded-[1.8rem] bg-foam px-6 py-16 text-center shadow-card ring-1 ring-chocolate/10">
         <p className="font-display text-4xl text-chocolate">Your cart is waiting</p>
-        <p className="mx-auto mt-3 max-w-md text-cocoa">Add a cake, a box of cookies, or something small and sweet.</p>
+        <p className="mx-auto mt-3 max-w-md text-cocoa">Add a pie, some puff puff, or a plate from the kitchen.</p>
         <Link href="/menu" className={`${buttonClass()} mt-6`}>
           Browse the menu
         </Link>

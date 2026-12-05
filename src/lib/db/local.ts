@@ -5,7 +5,7 @@ import path from "path";
 import bcrypt from "bcryptjs";
 import { initialAdminPassword } from "@/lib/dev-credentials";
 import { ShopError } from "@/lib/errors";
-import { BROWNIE_PHOTO, buildInitialStore, missingKitchenProducts } from "@/lib/seed";
+import { BROWNIE_PHOTO, buildInitialStore, missingKitchenProducts, withoutRetiredCatalogue } from "@/lib/seed";
 import type {
   ContactMessage,
   Coupon,
@@ -52,6 +52,8 @@ function migrate(store: StoreData): StoreData {
   store.settings.announcement ??= "";
   store.settings.ownerPasswordIsDefault ??= false;
 
+  withoutRetiredCatalogue(store);
+
   const additions = missingKitchenProducts(new Set(store.products.map((product) => product.slug)), new Date().toISOString());
   if (additions.length > 0) store.products = [...additions, ...store.products];
 
@@ -64,7 +66,10 @@ function migrate(store: StoreData): StoreData {
     store.settings.whatsapp = fresh.whatsapp;
     store.settings.mobileMoneyNumber = fresh.mobileMoneyNumber;
   }
-  if (store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.")) {
+  if (
+    store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.") ||
+    store.settings.about.includes("Cakes and smaller sweets are baked to order as well.")
+  ) {
     store.settings.about = buildInitialStore("").settings.about;
   }
   return store;

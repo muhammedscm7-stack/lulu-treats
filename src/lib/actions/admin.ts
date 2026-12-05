@@ -11,7 +11,7 @@ import { couponSchema, firstIssue, settingsSchema } from "@/lib/validators";
 import { z } from "zod";
 
 const statuses = ["received", "preparing", "ready", "out_for_delivery", "delivered", "rejected"] as const;
-const categories = ["pastries", "plates", "cakes", "cupcakes", "cookies", "other"] as const;
+const categories = ["pastries", "plates"] as const;
 
 function refreshCatalogue() {
   revalidatePath("/");

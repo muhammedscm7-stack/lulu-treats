@@ -54,7 +54,7 @@ export function MenuBrowser({
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search cakes, cookies, shakes..."
+            placeholder="Search pies, rolls, plates..."
             className={`${fieldClass} pl-11`}
           />
         </label>

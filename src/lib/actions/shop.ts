@@ -96,15 +96,12 @@ export async function placeOrder(input: {
     }
 
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const couponResult = await usableCoupon(parsed.data.couponCode);
-    if (couponResult.error) return { ok: false, error: couponResult.error };
     const priced = quote({
       subtotal,
       fulfillment: parsed.data.fulfillment,
       settings,
-      coupon: couponResult.coupon ?? null,
+      coupon: null,
     });
-    if (priced.couponError) return { ok: false, error: priced.couponError };
 
     const session = await getSession();
     const now = new Date().toISOString();
@@ -123,7 +120,7 @@ export async function placeOrder(input: {
       subtotal: priced.subtotal,
       deliveryFee: priced.delivery,
       discount: priced.discount,
-      couponCode: priced.discount > 0 ? couponResult.coupon?.code ?? null : null,
+      couponCode: null,
       total: priced.total,
       status: "received",
       createdAt: now,

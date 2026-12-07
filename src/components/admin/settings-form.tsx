@@ -70,11 +70,11 @@ export function SettingsForm({ settings }: { settings: ShopSettings }) {
         </div>
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="mobileMoneyEnabled" defaultChecked={settings.mobileMoneyEnabled} />
-          Accept mobile money
+          Accept Wave payments
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Provider"><input name="mobileMoneyProvider" defaultValue={settings.mobileMoneyProvider} className={fieldClass} /></Field>
-          <Field label="Mobile money number"><input name="mobileMoneyNumber" defaultValue={settings.mobileMoneyNumber} className={fieldClass} /></Field>
+          <Field label="Wave name"><input name="mobileMoneyProvider" defaultValue={settings.mobileMoneyProvider} className={fieldClass} /></Field>
+          <Field label="Wave number"><input name="mobileMoneyNumber" defaultValue={settings.mobileMoneyNumber} className={fieldClass} /></Field>
         </div>
         <Button type="submit" disabled={pending}>{pending ? "Saving..." : "Save shop details"}</Button>
       </form>

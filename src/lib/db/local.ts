@@ -71,6 +71,12 @@ function migrate(store: StoreData): StoreData {
   for (const user of store.users) {
     if (user.role === "admin" && previousNumbers.has(digits(user.phone))) user.phone = shopNumber;
   }
+  if (store.settings.mobileMoneyProvider === "Wave / Afrimoney") {
+    store.settings.mobileMoneyEnabled = true;
+    store.settings.mobileMoneyProvider = "Wave";
+  }
+  const retiredCoupons = new Set(["SWEET10", "LULU50", "WELCOME15"]);
+  store.coupons = store.coupons.filter((coupon) => !retiredCoupons.has(coupon.code.toUpperCase()));
   if (
     store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.") ||
     store.settings.about.includes("Cakes and smaller sweets are baked to order as well.")

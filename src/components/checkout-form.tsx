@@ -7,13 +7,12 @@ import { quote } from "@/lib/catalog";
 import { formatGmd, fulfillmentLabel, paymentLabel } from "@/lib/format";
 import type { Product, ShopSettings } from "@/lib/types";
 import { checkoutSchema } from "@/lib/validators";
-import { CouponBox } from "@/components/coupon-box";
 import { useCart } from "@/components/providers";
 import { Button, Field, Notice, fieldClass } from "@/components/ui";
 
 export function CheckoutForm({ products, settings }: { products: Product[]; settings: ShopSettings }) {
   const router = useRouter();
-  const { items, ready, coupon, clear } = useCart();
+  const { items, ready, clear } = useCart();
   const [step, setStep] = useState<"details" | "review">("details");
   const [placed, setPlaced] = useState(false);
   const [error, setError] = useState("");
@@ -49,7 +48,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
     if (!line.product?.available) return sum;
     return sum + line.product.price * line.quantity;
   }, 0);
-  const priced = quote({ subtotal, fulfillment, settings, coupon });
+  const priced = quote({ subtotal, fulfillment, settings, coupon: null });
 
   function chooseFulfillment(next: "delivery" | "collection") {
     setFulfillment(next);
@@ -67,7 +66,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
       ...form,
       fulfillment,
       paymentMethod,
-      couponCode: coupon?.code ?? "",
+      couponCode: "",
       items: items.map((item) => ({ productId: item.productId, quantity: item.quantity })),
     });
     if (!parsed.success) {
@@ -76,10 +75,6 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
     }
     if (blocked) {
       setError("Remove sold-out treats from your cart before placing the order.");
-      return;
-    }
-    if (priced.couponError) {
-      setError(priced.couponError);
       return;
     }
     setError("");
@@ -93,7 +88,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
         ...form,
         fulfillment,
         paymentMethod,
-        couponCode: coupon?.code ?? "",
+        couponCode: "",
         items,
       });
       if (!result.ok || !result.data) {
@@ -158,7 +153,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
                     <span className="font-semibold">{paymentLabel(option)}</span>
                     {option === "mobile_money" ? (
                       <span className="mt-1 block text-xs text-cocoa">
-                        Pay {settings.mobileMoneyProvider} on {settings.mobileMoneyNumber}. Include your order number as the reference.
+                        Open the Wave app and send {formatGmd(priced.total)} to {settings.mobileMoneyNumber}. After you place the order, use the order number as the payment note.
                       </span>
                     ) : null}
                   </label>
@@ -182,7 +177,13 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
               {form.email ? <div><dt className="text-cocoa">Email</dt><dd className="font-medium">{form.email}</dd></div> : null}
               <div><dt className="text-cocoa">Fulfilment</dt><dd className="font-medium">{fulfillmentLabel(fulfillment)}</dd></div>
               <div><dt className="text-cocoa">Address</dt><dd className="font-medium">{fulfillment === "collection" ? settings.address : form.address}</dd></div>
-              <div><dt className="text-cocoa">Payment</dt><dd className="font-medium">{paymentLabel(paymentMethod)}</dd></div>
+              <div>
+                <dt className="text-cocoa">Payment</dt>
+                <dd className="font-medium">{paymentLabel(paymentMethod)}</dd>
+                {paymentMethod === "mobile_money" ? (
+                  <dd className="text-cocoa">Send {formatGmd(priced.total)} to {settings.mobileMoneyNumber} in the Wave app, then put your order number in the payment note.</dd>
+                ) : null}
+              </div>
               {form.notes ? <div><dt className="text-cocoa">Notes</dt><dd className="font-medium">{form.notes}</dd></div> : null}
             </dl>
             <ul className="divide-y divide-chocolate/10 rounded-2xl bg-ivory px-4">
@@ -213,12 +214,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
         <dl className="mt-4 space-y-2 border-t border-chocolate/10 pt-4 text-sm text-cocoa">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatGmd(priced.subtotal)}</dd></div>
           <div className="flex justify-between"><dt>Delivery</dt><dd>{priced.delivery === 0 ? "Free" : formatGmd(priced.delivery)}</dd></div>
-          <div className="flex justify-between"><dt>Discount</dt><dd>{priced.discount ? `-${formatGmd(priced.discount)}` : formatGmd(0)}</dd></div>
         </dl>
-        {priced.couponError ? <p className="mt-3 text-xs text-petal">{priced.couponError}</p> : null}
-        <div className="mt-4">
-          <CouponBox />
-        </div>
         <div className="mt-4 flex items-center justify-between border-t border-chocolate/10 pt-4">
           <span className="font-medium">Total</span>
           <span className="font-display text-4xl">{formatGmd(priced.total)}</span>

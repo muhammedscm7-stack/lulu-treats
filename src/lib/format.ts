@@ -40,7 +40,7 @@ export function statusLabel(
 export function paymentLabel(method: string) {
   if (method === "cod") return "Cash on delivery";
   if (method === "collection") return "Pay on collection";
-  return "Mobile money";
+  return "Wave";
 }
 
 export function fulfillmentLabel(value: string) {

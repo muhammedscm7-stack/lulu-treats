@@ -4,14 +4,13 @@ import Link from "next/link";
 import { quote } from "@/lib/catalog";
 import { formatGmd } from "@/lib/format";
 import type { Product, ShopSettings } from "@/lib/types";
-import { CouponBox } from "@/components/coupon-box";
 import { ProductImage } from "@/components/product-image";
 import { useCart } from "@/components/providers";
 import { Quantity } from "@/components/quantity";
 import { buttonClass } from "@/components/ui";
 
 export function CartView({ products, settings }: { products: Product[]; settings: ShopSettings }) {
-  const { items, ready, setQuantity, removeItem, coupon } = useCart();
+  const { items, ready, setQuantity, removeItem } = useCart();
 
   if (!ready) {
     return <div className="h-64 animate-pulse rounded-[1.7rem] bg-white" />;
@@ -26,7 +25,7 @@ export function CartView({ products, settings }: { products: Product[]; settings
     if (!line.product || !line.product.available) return sum;
     return sum + line.product.price * line.quantity;
   }, 0);
-  const priced = quote({ subtotal, fulfillment: "delivery", settings, coupon });
+  const priced = quote({ subtotal, fulfillment: "delivery", settings, coupon: null });
 
   if (lines.length === 0) {
     return (
@@ -76,9 +75,6 @@ export function CartView({ products, settings }: { products: Product[]; settings
             <dt>Delivery</dt>
             <dd>{priced.delivery === 0 ? "Free" : `from ${formatGmd(settings.deliveryFee)}`}</dd>
           </div>
-          {priced.discount > 0 ? (
-            <div className="flex justify-between"><dt>Discount</dt><dd>-{formatGmd(priced.discount)}</dd></div>
-          ) : null}
         </dl>
         <p className="mt-4 text-xs leading-5 text-blush/80">
           {settings.freeDeliveryThreshold > 0
@@ -87,10 +83,6 @@ export function CartView({ products, settings }: { products: Product[]; settings
               : `Add ${formatGmd(settings.freeDeliveryThreshold - subtotal)} for free delivery.`
             : `Delivery is ${formatGmd(settings.deliveryFee)}, or collect from the shop for free.`}
         </p>
-        {priced.couponError ? <p className="mt-3 text-xs text-rose">{priced.couponError}</p> : null}
-        <div className="mt-5">
-          <CouponBox />
-        </div>
         <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
           <span>Estimated total</span>
           <span className="font-display text-3xl">{formatGmd(priced.total)}</span>

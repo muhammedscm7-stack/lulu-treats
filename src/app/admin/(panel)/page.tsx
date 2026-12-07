@@ -99,7 +99,6 @@ export default async function AdminHomePage() {
                 <tr>
                   <th className="px-4 py-3 font-medium">Name</th>
                   <th className="px-4 py-3 font-medium">Phone</th>
-                  <th className="px-4 py-3 font-medium">Email</th>
                   <th className="px-4 py-3 font-medium">Orders</th>
                   <th className="px-4 py-3 font-medium">Spend</th>
                 </tr>
@@ -109,7 +108,6 @@ export default async function AdminHomePage() {
                   <tr key={`${person.phone}-${person.name}`} className="border-t border-chocolate/10">
                     <td className="px-4 py-3">{person.name}</td>
                     <td className="px-4 py-3">{person.phone}</td>
-                    <td className="px-4 py-3">{person.email || "—"}</td>
                     <td className="px-4 py-3">{person.orders}</td>
                     <td className="px-4 py-3">{formatGmd(person.spend)}</td>
                   </tr>

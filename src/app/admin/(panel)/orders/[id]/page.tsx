@@ -26,7 +26,6 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
           <h2 className="font-semibold">Customer</h2>
           <p className="mt-2">{order.customerName}</p>
           <p><a className="text-petal" href={`tel:${order.phone.replace(/\s/g, "")}`}>{order.phone}</a></p>
-          <p>{order.email || "No email"}</p>
           <p className="mt-2 text-sm text-cocoa">{fulfillmentLabel(order.fulfillment)}</p>
           <p className="text-sm">{order.address}</p>
           {order.notes ? <p className="mt-2 text-sm">Notes: {order.notes}</p> : null}

@@ -22,7 +22,6 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
   const [form, setForm] = useState({
     customerName: "",
     phone: "",
-    email: "",
     address: "",
     notes: "",
   });
@@ -64,6 +63,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
   function continueToReview() {
     const parsed = checkoutSchema(settings.mobileMoneyEnabled).safeParse({
       ...form,
+      email: "",
       fulfillment,
       paymentMethod,
       couponCode: "",
@@ -86,6 +86,7 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
     startTransition(async () => {
       const result = await placeOrder({
         ...form,
+        email: "",
         fulfillment,
         paymentMethod,
         couponCode: "",
@@ -115,14 +116,9 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
             <Field label="Full name">
               <input className={fieldClass} value={form.customerName} onChange={(event) => setForm({ ...form, customerName: event.target.value })} autoComplete="name" required />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Phone number">
-                <input className={fieldClass} value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} autoComplete="tel" inputMode="tel" required />
-              </Field>
-              <Field label="Email address" hint="Optional. Useful for a receipt.">
-                <input className={fieldClass} type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} autoComplete="email" />
-              </Field>
-            </div>
+            <Field label="Phone number">
+              <input className={fieldClass} value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} autoComplete="tel" inputMode="tel" required />
+            </Field>
             <fieldset>
               <legend className="mb-2 text-sm font-medium">How would you like your order?</legend>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -174,7 +170,6 @@ export function CheckoutForm({ products, settings }: { products: Product[]; sett
             <dl className="space-y-3 text-sm">
               <div><dt className="text-cocoa">Name</dt><dd className="font-medium">{form.customerName}</dd></div>
               <div><dt className="text-cocoa">Phone</dt><dd className="font-medium">{form.phone}</dd></div>
-              {form.email ? <div><dt className="text-cocoa">Email</dt><dd className="font-medium">{form.email}</dd></div> : null}
               <div><dt className="text-cocoa">Fulfilment</dt><dd className="font-medium">{fulfillmentLabel(fulfillment)}</dd></div>
               <div><dt className="text-cocoa">Address</dt><dd className="font-medium">{fulfillment === "collection" ? settings.address : form.address}</dd></div>
               <div>

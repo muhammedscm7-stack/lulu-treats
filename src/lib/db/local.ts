@@ -61,7 +61,7 @@ function migrate(store: StoreData): StoreData {
   if (brownies && !brownies.image.startsWith("/photos/")) brownies.image = BROWNIE_PHOTO;
 
   const shopNumber = buildInitialStore("").settings.phone;
-  const previousNumbers = new Set(["2200000000", "2202892378", "2892378", "0000000"]);
+  const previousNumbers = new Set(["2200000000", "2202892378", "2892378", "0000000", "872891218"]);
   const digits = (value: string) => value.replace(/\D/g, "");
   if (previousNumbers.has(digits(store.settings.phone))) {
     store.settings.phone = shopNumber;

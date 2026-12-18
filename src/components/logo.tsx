@@ -10,7 +10,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
           LULU TREATS
         </span>
         <span className={cx("mt-1 block text-[10px] uppercase tracking-[0.22em]", tone === "light" ? "text-blush" : "text-petal")}>
-          Serrekunda
+          Fajara
         </span>
       </span>
     </Link>

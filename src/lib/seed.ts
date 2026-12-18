@@ -226,10 +226,10 @@ export function buildInitialStore(passwordHash: string): StoreData {
       email: "hello@lulutreats.gm",
       instagram: "https://instagram.com/lulutreats",
       facebook: "https://facebook.com/lulutreats",
-      address: "Kairaba Avenue, Serrekunda, The Gambia",
+      address: "Fajara, The Gambia",
       hours: "Monday – Saturday, 9:00 – 20:00\nSunday, 11:00 – 18:00",
       about:
-        "LULU TREATS is a small kitchen in Serrekunda. We pack pies, pastries, puff puff, cinnamon rolls and full plates, then deliver them across Greater Banjul while they are still at their best.\n\nThe photos on this menu are from our own kitchen.\n\nA little sweetness, made properly.",
+        "LULU TREATS is a small kitchen in Fajara. We pack pies, pastries, puff puff, cinnamon rolls and full plates, then deliver them across Greater Banjul while they are still at their best.\n\nThe photos on this menu are from our own kitchen.\n\nA little sweetness, made properly.",
       deliveryFee: 75,
       freeDeliveryThreshold: 2000,
       mobileMoneyEnabled: true,

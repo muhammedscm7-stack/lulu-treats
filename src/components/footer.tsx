@@ -14,7 +14,7 @@ export function Footer({ settings }: { settings: ShopSettings }) {
         <div>
           <Logo tone="light" />
           <p className="mt-5 max-w-sm text-sm leading-6 text-blush/90">
-            A little sweetness, baked in Serrekunda and delivered while it is still at its best.
+            A little sweetness, baked in Fajara and delivered while it is still at its best.
           </p>
         </div>
         <div className="space-y-3 text-sm text-blush">

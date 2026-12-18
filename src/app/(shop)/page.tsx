@@ -26,7 +26,7 @@ export default async function HomePage() {
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
         <div className="rise">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-petal">Lulu Treats · Serrekunda</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-petal">Lulu Treats · Fajara</p>
           <h1 className="mt-4 max-w-xl font-display text-5xl leading-[1.02] text-chocolate sm:text-6xl lg:text-7xl">
             A Little Sweetness Goes a Long Way.
           </h1>

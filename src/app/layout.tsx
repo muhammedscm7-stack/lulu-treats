@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Freshly made treats, delivered straight to your door.",
   openGraph: {
     title: "LULU TREATS",
-    description: "A little sweetness goes a long way. Freshly made treats from Serrekunda.",
+    description: "A little sweetness goes a long way. Freshly made treats from Fajara.",
     images: [
       "/photos/cinnamon-rolls.jpg",
     ],

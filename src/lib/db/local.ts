@@ -77,11 +77,19 @@ function migrate(store: StoreData): StoreData {
   }
   const retiredCoupons = new Set(["SWEET10", "LULU50", "WELCOME15"]);
   store.coupons = store.coupons.filter((coupon) => !retiredCoupons.has(coupon.code.toUpperCase()));
+  const shop = buildInitialStore("").settings;
+  const oldAddresses = new Set([
+    "Kairaba Avenue, Serrekunda, The Gambia",
+    "Serrekunda, The Gambia",
+  ]);
+  if (oldAddresses.has(store.settings.address.trim())) store.settings.address = shop.address;
   if (
     store.settings.about.startsWith("LULU TREATS is a small patisserie in Serrekunda.") ||
     store.settings.about.includes("Cakes and smaller sweets are baked to order as well.")
   ) {
-    store.settings.about = buildInitialStore("").settings.about;
+    store.settings.about = shop.about;
+  } else if (store.settings.about.includes("in Serrekunda")) {
+    store.settings.about = store.settings.about.replaceAll("in Serrekunda", "in Fajara");
   }
   return store;
 }

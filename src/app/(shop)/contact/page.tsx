@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Clock, Facebook, Instagram, MapPin, Phone } from "lucide-react";
 import { socialUrl, whatsappLink } from "@/lib/format";
 import { getSettings } from "@/lib/queries";
@@ -33,6 +34,25 @@ export default async function ContactPage() {
           <div className="mt-4">
             <ContactForm />
           </div>
+        </div>
+      </div>
+      <div className="mt-8 flex flex-col items-center gap-6 rounded-[1.7rem] bg-foam p-6 text-center shadow-card ring-1 ring-chocolate/10 sm:flex-row sm:p-8 sm:text-left">
+        <Image
+          src="/lulu-treats-qr.png"
+          alt="QR code that opens the LULU TREATS shop"
+          width={220}
+          height={220}
+          unoptimized
+          className="h-52 w-52 shrink-0 rounded-2xl bg-white p-2"
+        />
+        <div>
+          <h2 className="font-display text-3xl">Scan to order</h2>
+          <p className="mt-2 max-w-md text-sm leading-6 text-cocoa">
+            Point a phone camera at this code and it opens the shop. Print it for the counter, or send the picture on WhatsApp.
+          </p>
+          <a href="/lulu-treats-qr.png" download="lulu-treats-qr.png" className="mt-4 inline-block text-sm font-semibold text-petal underline">
+            Download the QR code
+          </a>
         </div>
       </div>
     </Container>
